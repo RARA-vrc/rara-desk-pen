@@ -1,0 +1,21 @@
+RARA Desk Pen - credits / クレジット
+
+Made by RARA / 制作 RARA
+Scripts, shaders, models, textures and materials are original works.
+スクリプト・シェーダー・モデル・テクスチャ・マテリアルは、すべて自作です。
+
+
+Sounds / 音
+The drawing sounds (Pen_*) are synthesised from noise, original works.
+The other sounds (return, clear, buttons) are the same as in The Curious Paintbrush (RARA): made from recordings
+by Joseph SARDIN, BigSoundBank.com (CC0 1.0, public domain dedication), processed and mixed with synthesised sounds,
+or fully synthesised.
+描く音（Pen_*）は、ノイズから合成した自作の音です。
+ほかの音（戻る音、消す音、ボタン）は The Curious Paintbrush（RARA）と同じ音で、BigSoundBank.com の
+Joseph SARDIN さんの録音（CC0 1.0）を加工して合成音と混ぜたもの、または合成した音です。
+https://bigsoundbank.com/licenses.html
+
+
+Not included / 同梱していないもの
+VRChat SDK (VRChat Inc.) is installed with the VCC / ALCOM.
+VRChat SDK は VCC / ALCOM で入れてください。

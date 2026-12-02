@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RARA Desk Pen</title>
+  <meta name="description" content="VRChat ワールド用の卓上ペンセット。VCC / ALCOM に追加して入れられます。">
+  <style>
+    :root { color-scheme: light dark; --bg: #f4f4f3; --card: #ffffff; --fg: #1b1b1c; --muted: #616163; --line: #dcdcda; --btn: #1b1b1c; --btn-fg: #ffffff; --code: #ececea; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #151516; --card: #1e1e20; --fg: #ececea; --muted: #a0a0a2; --line: #2e2e31; --btn: #ececea; --btn-fg: #151516; --code: #111112; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font-family: -apple-system, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif; line-height: 1.8; }
+    main { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
+    h1 { font-size: 30px; margin: 0 0 4px; letter-spacing: .02em; }
+    .sub { color: var(--muted); margin: 0 0 32px; }
+    section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; margin: 0 0 18px; }
+    h2 { font-size: 18px; margin: 0 0 10px; }
+    ol { margin: 0; padding-left: 1.4em; }
+    .url { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; margin: 10px 0; }
+    code { background: var(--code); border-radius: 6px; padding: 8px 10px; font-size: 14px; word-break: break-all; flex: 1 1 320px; }
+    a.btn, button { display: inline-block; background: var(--btn); color: var(--btn-fg); border: 0; border-radius: 6px; padding: 8px 14px; font-size: 14px; text-decoration: none; cursor: pointer; font-family: inherit; }
+    .note { color: var(--muted); font-size: 14px; }
+    a { color: inherit; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>RARA Desk Pen</h1>
+  <p class="sub">VRChat ワールド用の卓上ペンセット / Desk pen sets for VRChat worlds</p>
+
+  <section>
+    <h2>VCC / ALCOM に追加する</h2>
+    <div class="url">
+      <code id="repo">https://rara-vrc.github.io/rara-desk-pen/index.json</code>
+      <button type="button" id="copy">URL をコピー</button>
+      <a class="btn" href="vcc://vpm/addRepo?url=https://rara-vrc.github.io/rara-desk-pen/index.json">VCC に追加</a>
+    </div>
+    <ol>
+      <li>VCC（または ALCOM）の設定で、上の URL のリポジトリを追加します。</li>
+      <li>プロジェクトの管理画面で「RARA Desk Pen」を追加します（VRChat SDK - Worlds 3.10 以上）。</li>
+      <li>Packages &gt; RARA Desk Pen &gt; Prefabs のプレハブを、シーンの机の上に置きます。</li>
+    </ol>
+    <p class="note">Booth の unitypackage で入れていた場合は、古い Assets/RARA/DeskPen が自動で置き換わります。</p>
+  </section>
+
+  <section>
+    <h2>規約</h2>
+    <p>無料で、商用のワールドにも使えます。使ったワールドには「Desk Pen by RARA」とクレジットを表記してください。再配布と再販売は禁止です。</p>
+    <p class="note">Free, also for commercial worlds. Credit "Desk Pen by RARA" in the world. No redistribution or resale.</p>
+    <p><a href="https://github.com/RARA-vrc/rara-desk-pen/blob/main/Packages/jp.rara.desk-pen/Docs/Terms_ja.txt">利用規約</a> ・ <a href="https://github.com/RARA-vrc/rara-desk-pen/blob/main/Packages/jp.rara.desk-pen/Docs/Terms_en.txt">Terms</a> ・ <a href="https://raralabo.booth.pm/items/9263554">Booth</a> ・ <a href="https://github.com/RARA-vrc/rara-desk-pen">GitHub</a></p>
+  </section>
+</main>
+<script>
+  document.getElementById('copy').addEventListener('click', function () {
+    var b = this;
+    navigator.clipboard.writeText(document.getElementById('repo').textContent).then(function () { b.textContent = 'コピーしました'; });
+  });
+</script>
+</body>
+</html>
