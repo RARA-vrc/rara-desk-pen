@@ -31,7 +31,3 @@ https://raralabo.booth.pm/items/9263554
 再配布、再販売、ほかのアセットに含めて配ることは禁止です。ソースが公開されていても、この規約は変わりません。
 
 This repository is public so that the VCC / ALCOM can install the package. It is not open source: see the terms.
-
-## 作り方について
-
-プログラム、シェーダー、モデル、テクスチャの制作は、Anthropic の AI である Claude を使って行いました。
