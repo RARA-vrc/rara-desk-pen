@@ -26,12 +26,14 @@ namespace RARA.DeskPen
     {
         public DeskPenSet set;
 
-        [Tooltip("Bytes of lines in one catch-up packet.")]
-        public int packetBytes = 3000;
+        [Tooltip("Bytes of lines in one catch-up packet. 3100 fits two full lines (a 250-point line is 1513 bytes).")]
+        public int packetBytes = 3100;
         [Tooltip("Seconds between two catch-up packets (slower while the network is busy).")]
         public float packetInterval = 0.4f;
         [Tooltip("A joiner asks again when nothing for it arrived for this long (s).")]
         public float askAgain = 8f;
+        [Tooltip("A joiner keeps received catch-up lines a little at a time: about this many points per frame (at least one line).")]
+        public int applyPointsPerFrame = 100;
 
         [UdonSynced] private byte[] packet = new byte[0];
         [UdonSynced] private int packetGen;
@@ -42,6 +44,14 @@ namespace RARA.DeskPen
         /// <summary>This player has every line (it was here first, or a catch-up for it ended).</summary>
         [System.NonSerialized] public bool caughtUp;
         private float lastProgress;
+
+        // joiner: received catch-up packets waiting to be kept, a little per frame
+        private byte[][] queue;
+        private int[] queueGen;
+        private int qHead;
+        private int qCount;
+        private int qOff;
+        private bool applyScheduled;
 
         // owner: sending catch-up rounds
         private int[] waiting;
@@ -67,6 +77,8 @@ namespace RARA.DeskPen
             ready = true;
             set.Init();
             waiting = new int[16];
+            queue = new byte[8][];
+            queueGen = new int[8];
             work = new byte[packetBytes + DeskPenLedger.HeaderBytes + DeskPenLedger.MaxPoints * DeskPenLedger.PointBytes + 1];
             if (Networking.IsOwner(gameObject)) caughtUp = true;
             else
@@ -141,8 +153,93 @@ namespace RARA.DeskPen
             VRCPlayerApi lp = Networking.LocalPlayer;
             if (!Utilities.IsValid(lp) || !IsFor(lp.playerId)) return;
             lastProgress = Time.time;
-            ApplyPacket(packet, packetGen);
+            Enqueue(packet, packetGen);
             if (packetLast) caughtUp = true;
+            ScheduleApply();
+        }
+
+        /// <summary>Keeps a copy of a received packet; its lines are kept a little per frame (_ApplyTick).</summary>
+        private void Enqueue(byte[] p, int gen)
+        {
+            if (p == null || p.Length == 0) return;
+            byte[] c = new byte[p.Length];
+            System.Array.Copy(p, c, p.Length);
+            if (qCount >= queue.Length)
+            {
+                byte[][] nq = new byte[queue.Length * 2][];
+                int[] ng = new int[queue.Length * 2];
+                for (int i = 0; i < qCount; i++)
+                {
+                    int j = (qHead + i) % queue.Length;
+                    nq[i] = queue[j];
+                    ng[i] = queueGen[j];
+                }
+                queue = nq;
+                queueGen = ng;
+                qHead = 0;
+            }
+            int t = (qHead + qCount) % queue.Length;
+            queue[t] = c;
+            queueGen[t] = gen;
+            qCount++;
+        }
+
+        private void ScheduleApply()
+        {
+            if (applyScheduled || qCount == 0) return;
+            applyScheduled = true;
+            SendCustomEventDelayedFrames(nameof(_ApplyTick), 1);
+        }
+
+        public void _ApplyTick()
+        {
+            applyScheduled = false;
+            _ApplyQueued();
+            ScheduleApply();
+        }
+
+        /// <summary>Keeps queued catch-up lines until about applyPointsPerFrame points are kept (at least one line).</summary>
+        public void _ApplyQueued()
+        {
+            Init();
+            int points = 0;
+            while (qCount > 0 && points < applyPointsPerFrame)
+            {
+                byte[] p = queue[qHead];
+                int n = ApplyRecordAt(p, qOff, queueGen[qHead]);
+                if (n < 0)
+                {
+                    queue[qHead] = null;
+                    qHead = (qHead + 1) % queue.Length;
+                    qCount--;
+                    qOff = 0;
+                    continue;
+                }
+                qOff += 1 + DeskPenLedger.HeaderBytes + n * DeskPenLedger.PointBytes;
+                points += n;
+            }
+        }
+
+        /// <summary>Catch-up lines received but not kept yet.</summary>
+        public int QueuedPackets()
+        {
+            return qCount;
+        }
+
+        /// <summary>Keeps the line record at o of a catch-up packet. Returns its points, or -1 at the end.</summary>
+        private int ApplyRecordAt(byte[] p, int o, int gen)
+        {
+            int len = p.Length;
+            if (o + 1 + DeskPenLedger.HeaderBytes > len) return -1;
+            int li = p[o];
+            int n = p[o + 5] | (p[o + 6] << 8);
+            int size = DeskPenLedger.HeaderBytes + n * DeskPenLedger.PointBytes;
+            if (n < 2 || o + 1 + size > len) return -1;
+            if (set.AcceptGeneration(gen) && li < set.ledgers.Length && set.ledgers[li] != null)
+            {
+                set.ledgers[li].ReceiveRecords(p, o + 1, o + 1 + size);
+            }
+            return n;
         }
 
         private bool IsFor(int id)
@@ -351,7 +448,7 @@ namespace RARA.DeskPen
         public void _TestBuildPackets()
         {
             Init();
-            testPackets = new byte[256][];
+            testPackets = new byte[2048][];
             testPacketCount = 0;
             curLedger = 0;
             curRec = set.ledgers.Length > 0 && set.ledgers[0] != null ? set.ledgers[0].RecordCount() - 1 : -1;
@@ -372,6 +469,10 @@ namespace RARA.DeskPen
             Init();
             for (int i = 0; i < set.ledgers.Length; i++) if (set.ledgers[i] != null) set.ledgers[i].OnGenerationChanged();
             caughtUp = false;
+            for (int i = 0; i < queue.Length; i++) queue[i] = null;
+            qHead = 0;
+            qCount = 0;
+            qOff = 0;
         }
 
         /// <summary>Test: the packets of _TestBuildPackets arrive.</summary>
@@ -380,6 +481,22 @@ namespace RARA.DeskPen
             Init();
             for (int i = 0; i < testPacketCount; i++) ApplyPacket(testPackets[i], set.Generation());
             caughtUp = true;
+        }
+
+        /// <summary>Test: the packets of _TestBuildPackets arrive as over the network (kept a little per frame).</summary>
+        public void _TestQueue()
+        {
+            Init();
+            for (int i = 0; i < testPacketCount; i++) Enqueue(testPackets[i], set.Generation());
+            caughtUp = true;
+            ScheduleApply();
+        }
+
+        /// <summary>Test: like _TestQueue, but nothing is kept until _ApplyQueued is called (timing).</summary>
+        public void _TestQueueManual()
+        {
+            Init();
+            for (int i = 0; i < testPacketCount; i++) Enqueue(testPackets[i], set.Generation());
         }
 
         [System.NonSerialized] public int testLedger;

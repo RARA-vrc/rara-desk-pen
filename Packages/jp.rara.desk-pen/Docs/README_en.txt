@@ -1,4 +1,4 @@
-RARA Desk Pen v1.0.1
+RARA Desk Pen v1.0.2
 
 Pens for notes and doodles in the air of a VRChat world.
 Drop a prefab into the scene and it works. No room, no manager prefab, no setup step.
@@ -129,7 +129,8 @@ On the line material DP_Line, Glow at Full sets how bright a fully glowing line 
   (about 0.4 KB per point). With a Max Points limit set, the stand stops drawing past it and a card says so;
   erase some lines to draw again.
 - Every player keeps the lines on their own machine. Players who join later get them from someone
-  already there, a little at a time; after a lot of drawing it takes a while (about 10 s per 10000 points).
+  already there, a little at a time; after a lot of drawing it takes a while (about 8 s per 10000 points).
+  Received lines are added about one line per frame, so joining does not cause a hitch.
 - Lines stay after the drawer leaves the world.
 - The stand is meant to stay put in the world (the pens can be carried anywhere).
 - No realtime lights. The stand and pens use the Standard shader.
