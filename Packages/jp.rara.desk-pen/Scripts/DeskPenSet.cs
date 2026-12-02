@@ -39,8 +39,8 @@ namespace RARA.DeskPen
         public DeskPenNet net;
 
         [Header("Room")]
-        [Tooltip("Points all pens of this set can hold together (memory guard: about 0.4 KB each). 100000 = about 800 m of straight line. A full set stops drawing and says so; it never erases anything.")]
-        public int maxPoints = 100000;
+        [Tooltip("0 = no limit (default). Otherwise the points all pens of this set can hold together (a memory guard: about 0.4 KB each, 100000 = about 800 m of straight line). A full set stops drawing and says so; it never erases anything.")]
+        public int maxPoints = 0;
 
         [Header("Pens")]
         [Tooltip("A let-go pen farther than this from its slot flies home (m).")]

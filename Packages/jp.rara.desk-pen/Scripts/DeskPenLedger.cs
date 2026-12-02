@@ -24,7 +24,7 @@ namespace RARA.DeskPen
     /// capsule). The quad of a line's last point is empty. A line's slots are one run inside one chunk. Positions are
     /// in the set's space (DeskPenSet.ToLocal). The line being drawn lives in a separate "live" mesh only the drawer sees.
     ///
-    /// The only limit is DeskPenSet.maxPoints (all pens of a set together; memory guard). A full set stops drawing and
+    /// No limit by default. DeskPenSet.maxPoints above 0 caps all pens of a set together (memory guard). A full set stops drawing and
     /// says so; it never erases anything.
     ///
     /// Line record: 12 header bytes + 6 bytes per point.
@@ -196,12 +196,13 @@ namespace RARA.DeskPen
         }
 
         /// <summary>
-        /// Points the next piece of a line can take: MaxPoints until the set nears DeskPenSet.maxPoints. Below 2 = the
-        /// set is full (nothing is ever erased to make room).
+        /// Points the next piece of a line can take: MaxPoints, or less when DeskPenSet.maxPoints (above 0) is near.
+        /// Below 2 = the set is full (nothing is ever erased to make room). maxPoints 0 = no limit.
         /// </summary>
         public int RoomForLine()
         {
             Init();
+            if (set.maxPoints <= 0) return MaxPoints;
             return Mathf.Clamp(set.maxPoints - set.TotalPoints(), 0, MaxPoints);
         }
 
@@ -243,7 +244,7 @@ namespace RARA.DeskPen
             Init();
             if (n < 2 || startMs == NoKey) return false;
             if (n > MaxPoints) n = MaxPoints;
-            if (set.TotalPoints() + n > set.maxPoints) return false; // DeskPen checks RoomForLine first: a guard only
+            if (set.maxPoints > 0 && set.TotalPoints() + n > set.maxPoints) return false; // DeskPen checks RoomForLine first: a guard only
             if (keyToRec.ContainsKey(startMs)) return false;
             byte[] d = new byte[HeaderBytes + n * PointBytes];
             d[0] = (byte)(startMs & 0xFF);

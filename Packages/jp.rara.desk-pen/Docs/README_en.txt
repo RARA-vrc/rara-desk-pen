@@ -1,4 +1,4 @@
-RARA Desk Pen v1.0.0
+RARA Desk Pen v1.0.1
 
 Pens for notes and doodles in the air of a VRChat world.
 Drop a prefab into the scene and it works. No room, no manager prefab, no setup step.
@@ -109,8 +109,8 @@ On the prefab's root (DeskPen_SetN), component DeskPenSet:
 - Max Distance   a let-go pen farther than this from its stand flies home (m).
 - Line Glow      default glow of the lines (0 none, 1 full; default 0.3, a little glow) until a player changes it on the palette.
 - Player Settings   off: no palette (fixed colours, width and glow).
-- Max Points     how much line all pens of the stand can hold together (points). Default 100000, about 800 m
-                 of straight line. A memory guard: one point uses about 0.4 KB.
+- Max Points     how much line all pens of the stand can hold together (points). Default 0 = no limit.
+                 Set a number only to guard memory: one point uses about 0.4 KB; 100000 is about 800 m of straight line.
 
 On each pen (under Pens), component DeskPen:
 - Ink Color      colour of the pen's lines. The colour band of the pen is the material DP_Band_<colour>.
@@ -125,8 +125,9 @@ On the line material DP_Line, Glow at Full sets how bright a fully glowing line 
 
 - Lines can be drawn up to about 16 m from the stand; farther points stop at that edge.
 - Lines never disappear by themselves; they stay until someone erases them.
-- There is room for a lot: 100000 points per stand (about 800 m of straight line; Max Points changes it).
-  Past that, the stand stops drawing and a card says so. Erase some lines to draw again.
+- There is no limit on how much can be drawn. More lines use more memory on every player's machine
+  (about 0.4 KB per point). With a Max Points limit set, the stand stops drawing past it and a card says so;
+  erase some lines to draw again.
 - Every player keeps the lines on their own machine. Players who join later get them from someone
   already there, a little at a time; after a lot of drawing it takes a while (about 10 s per 10000 points).
 - Lines stay after the drawer leaves the world.

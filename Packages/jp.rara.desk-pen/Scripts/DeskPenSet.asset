@@ -625,9 +625,9 @@ MonoBehaviour:
       Data: 40|UnityEngine.TooltipAttribute, UnityEngine.CoreModule
     - Name: tooltip
       Entry: 1
-      Data: 'Points all pens of this set can hold together (memory guard: about 0.4
-        KB each). 100000 = about 800 m of straight line. A full set stops drawing
-        and says so; it never erases anything.'
+      Data: '0 = no limit (default). Otherwise the points all pens of this set can
+        hold together (a memory guard: about 0.4 KB each, 100000 = about 800 m of
+        straight line). A full set stops drawing and says so; it never erases anything.'
     - Name: 
       Entry: 8
       Data: 
