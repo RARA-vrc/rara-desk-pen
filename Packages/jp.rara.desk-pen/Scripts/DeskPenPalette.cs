@@ -16,6 +16,9 @@ namespace RARA.DeskPen
     ///   desktop  toggleKey (Q) while holding a pen of this set opens the card in front of the eyes, fixed in the
     ///            world; the centre of the screen aims and a click (the pen's Use) picks. While it is open the pen does
     ///            not draw. Q again, letting go of the pen or walking away closes it.
+    ///   touch    (phones and tablets, 2026-12-03 the user: Quest やスマホでも) no keyboard: while a touch player holds a pen
+    ///            of this set, a small colour circle stays on the left of the screen (touchButton); tapping it opens and
+    ///            closes the card like Q. Picking is the desktop way: the centre of the screen aims, the pen's Use picks.
     /// The card:
     ///   disc        hue around, saturation outward (keeps the brightness)
     ///   bar         brightness
@@ -56,6 +59,10 @@ namespace RARA.DeskPen
         public GameObject hintDesktop;
         [Tooltip("Card shown when the held pen is full (no room for more lines).")]
         public GameObject hintFull;
+        [Tooltip("Touch players: the hint text.")]
+        public GameObject hintTouch;
+        [Tooltip("Touch players: the colour circle that opens the palette (kept inactive while not shown).")]
+        public Transform touchButton;
 
         [Header("Layout (card space, metres at scale 1)")]
         public Vector2 halfSize = new Vector2(0.092f, 0.06f);
@@ -100,6 +107,10 @@ namespace RARA.DeskPen
         public int blockLayers = 1 | (1 << 11);
         public float closeDistance = 1.5f;
 
+        [Header("Touch (phones and tablets)")]
+        [Tooltip("Where the colour circle sits as seen from the eye: x right, y up, z ahead (metres at scale 1).")]
+        public Vector3 touchButtonOffset = new Vector3(-0.3f, 0.04f, 0.42f);
+
         [Header("Hint")]
         public float hintSeconds = 9f;
         public float hintDistance = 0.5f;
@@ -110,6 +121,7 @@ namespace RARA.DeskPen
         [System.NonSerialized] public bool testDesktop;
         [System.NonSerialized] public bool testVR;
         [System.NonSerialized] public bool testHeld; // ClientSim cannot hold a pickup: keep the picked pen as held
+        [System.NonSerialized] public bool testTouch;
 
         private const int PartNone = -1;
         private const int PartDisc = 0;
@@ -134,6 +146,9 @@ namespace RARA.DeskPen
         private float hintUntil;
         private MaterialPropertyBlock block;
         private bool ready;
+        private bool touchToggle;
+        private Vector3 eyePos;
+        private Quaternion eyeRot = Quaternion.identity;
 
         private void Start()
         {
@@ -157,6 +172,11 @@ namespace RARA.DeskPen
                 hint.gameObject.SetActive(false);
             }
             if (cursor != null) cursor.gameObject.SetActive(false);
+            if (touchButton != null)
+            {
+                touchButton.SetParent(null, false);
+                touchButton.gameObject.SetActive(false);
+            }
         }
 
         private bool Enabled()
@@ -208,6 +228,67 @@ namespace RARA.DeskPen
         }
 
         public bool IsOpen() { return open; }
+
+        /// <summary>The colour circle of a touch player was tapped (DeskPenTouchButton): opens or closes the card.</summary>
+        public void _TouchToggle()
+        {
+            if (pen == null || !Enabled()) return;
+            touchToggle = true;
+        }
+
+        /// <summary>A phone or tablet player (no keyboard, no VR hands).</summary>
+        private bool IsTouch(VRCPlayerApi lp)
+        {
+            if (testTouch) return true;
+            if (testDesktop || testVR || !Utilities.IsValid(lp) || lp.IsUserInVR()) return false;
+            return InputManager.GetLastUsedInputMethod() == VRCInputMethod.Touch;
+        }
+
+        /// <summary>The screen camera (desktop and touch), else the head.</summary>
+        private void ReadEye(VRCPlayerApi lp)
+        {
+            if (testEyeSet)
+            {
+                eyePos = testEye;
+                eyeRot = testView;
+                return;
+            }
+            VRCCameraSettings cam = VRCCameraSettings.ScreenCamera;
+            if (cam != null && cam.Active)
+            {
+                eyePos = cam.Position;
+                eyeRot = cam.Rotation;
+                return;
+            }
+            VRCPlayerApi.TrackingData head = lp.GetTrackingData(VRCPlayerApi.TrackingDataType.Head);
+            eyePos = head.position;
+            eyeRot = head.rotation;
+        }
+
+        /// <summary>Touch players: keeps the colour circle on the screen while a pen of this set is held.</summary>
+        public override void PostLateUpdate()
+        {
+            if (touchButton == null) return;
+            VRCPlayerApi lp = Networking.LocalPlayer;
+            bool show = pen != null && Enabled() && Utilities.IsValid(lp) && IsTouch(lp);
+            if (touchButton.gameObject.activeSelf != show) touchButton.gameObject.SetActive(show);
+            if (!show) return;
+            ReadEye(lp);
+            float s = AvatarScale(lp);
+            Vector3 dir = eyeRot * (touchButtonOffset * s);
+            float dist = dir.magnitude;
+            if (dist < 1e-4f) return;
+            dir /= dist;
+            // a wall closer than the circle: bring it in front of the wall, same size on the screen
+            float k = 1f;
+            RaycastHit hit;
+            if (Physics.Raycast(eyePos, dir, out hit, dist + wallGap * s, blockLayers, QueryTriggerInteraction.Ignore))
+            {
+                k = Mathf.Max(deskMinDistance * s, hit.distance - wallGap * s) / dist;
+            }
+            touchButton.SetPositionAndRotation(eyePos + dir * dist * k, eyeRot);
+            touchButton.localScale = Vector3.one * (s * k);
+        }
 
         // ------------------------------------------------------------------ per frame
 
@@ -317,30 +398,12 @@ namespace RARA.DeskPen
 
         private void UpdateDesktop(VRCPlayerApi lp)
         {
-            Vector3 eye;
-            Quaternion view;
-            if (testEyeSet)
-            {
-                eye = testEye;
-                view = testView;
-            }
-            else
-            {
-                VRCCameraSettings cam = VRCCameraSettings.ScreenCamera;
-                if (cam != null && cam.Active)
-                {
-                    eye = cam.Position;
-                    view = cam.Rotation;
-                }
-                else
-                {
-                    VRCPlayerApi.TrackingData head = lp.GetTrackingData(VRCPlayerApi.TrackingDataType.Head);
-                    eye = head.position;
-                    view = head.rotation;
-                }
-            }
-            bool key = testKey || Input.GetKeyDown(toggleKey);
+            ReadEye(lp);
+            Vector3 eye = eyePos;
+            Quaternion view = eyeRot;
+            bool key = testKey || touchToggle || Input.GetKeyDown(toggleKey);
             testKey = false;
+            touchToggle = false;
             float s = AvatarScale(lp);
             if (key)
             {
@@ -592,8 +655,10 @@ namespace RARA.DeskPen
             hint.gameObject.SetActive(true);
             VRCPlayerApi lp = Networking.LocalPlayer;
             bool vr = testVR || (!testDesktop && Utilities.IsValid(lp) && lp.IsUserInVR());
+            bool touch = !vr && IsTouch(lp);
             if (hintVR != null) hintVR.SetActive(vr);
-            if (hintDesktop != null) hintDesktop.SetActive(!vr);
+            if (hintDesktop != null) hintDesktop.SetActive(!vr && !touch);
+            if (hintTouch != null) hintTouch.SetActive(touch);
             if (hintFull != null) hintFull.SetActive(false);
             if (Utilities.IsValid(lp)) PlaceHint(lp, 1f);
         }
@@ -609,6 +674,7 @@ namespace RARA.DeskPen
             hint.gameObject.SetActive(true);
             if (hintVR != null) hintVR.SetActive(false);
             if (hintDesktop != null) hintDesktop.SetActive(false);
+            if (hintTouch != null) hintTouch.SetActive(false);
             hintFull.SetActive(true);
             VRCPlayerApi lp = Networking.LocalPlayer;
             if (Utilities.IsValid(lp)) PlaceHint(lp, 1f);

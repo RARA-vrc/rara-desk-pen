@@ -1,4 +1,4 @@
-RARA Desk Pen v1.0.2
+RARA Desk Pen v1.0.3
 
 Pens for notes and doodles in the air of a VRChat world.
 Drop a prefab into the scene and it works. No room, no manager prefab, no setup step.
@@ -11,7 +11,8 @@ Each player can change the colour, the width and the glow on a small palette at 
 
 - Unity 2022.3 (a VRChat world project; tested with 2022.3.22f1)
 - VRChat SDK - Worlds (tested with 3.10.6; UdonSharp comes with the SDK)
-- Tested in PC worlds (not tested on Android / iOS)
+- Tested in PC worlds
+  The shaders also build for Quest, Android and iOS and there are phone controls, but it is not yet tested on those devices
 
 
 == Install
@@ -58,6 +59,8 @@ Turning a set is fine. Keep its scale at 1.
   scroll wheel    turn the pen (also trackpad scrolling; no Alt needed; it straightens again when you let go)
 - A pen you let go of floats where you left it.
   It flies back to its stand when it is far from the stand or stuck in a wall or the floor.
+- On phones (Android, iOS), hold a pen and keep the Use button pressed to draw.
+  There is no Backspace, Tab or scroll there; tap the stand's erase button to undo your newest line.
 - The drawer sees the line while drawing; everyone else sees it when the trigger is released.
 
 
@@ -70,6 +73,9 @@ With a pen in hand you can open a palette for the colour, the width and the glow
   Aim with the centre of the screen and left-click to pick. Press Q again, or let go of the pen, to close it.
   A click on the palette picks; a click anywhere else draws, with the palette still open.
   While drawing with Tab, put the pen tip over the palette and click to pick.
+- Phones: while you hold a pen, a small colour circle shows on the left of the screen. Tap it and the palette
+  opens in front of you. Aim with the centre of the screen and press Use to pick. Tap the circle again, or let go
+  of the pen, to close it.
 - On the palette:
   colour disc        hue and saturation
   upright bar        brightness
@@ -132,6 +138,8 @@ On the line material DP_Line, Glow at Full sets how bright a fully glowing line 
   already there, a little at a time; after a lot of drawing it takes a while (about 8 s per 10000 points).
   Received lines are added about one line per frame, so joining does not cause a hitch.
 - Lines stay after the drawer leaves the world.
+- Quest and phones have little memory: in a world where a lot may be drawn, a Max Points limit is a good idea
+  (100000 points is about 40 MB).
 - The stand is meant to stay put in the world (the pens can be carried anywhere).
 - No realtime lights. The stand and pens use the Standard shader.
 - Lines are drawn as round tubes of the drawn shape, the same width from every side.

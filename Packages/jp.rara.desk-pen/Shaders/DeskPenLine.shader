@@ -3,7 +3,8 @@
 // half width TEXCOORD0.w, in the set's space. The vertex shader lays a quad facing this eye over the piece's outline;
 // the pixel shader casts the eye ray and keeps what lies within the half width of the segment A-B, so every piece is
 // an exact round-ended capsule. Pieces of one line overlap at their ends, which gives round joints with no seams.
-// Opaque with depth (SV_Depth = the capsule's surface), edges smoothed by alpha to coverage (MSAA).
+// Opaque with depth (SV_Depth = the capsule's surface; remapped to 0..1 on OpenGL ES), edges smoothed by alpha to
+// coverage (MSAA).
 // Far lines thinner than _MinPixels stay that wide on screen and fade instead of breaking up.
 Shader "RARA/DeskPen/Line"
 {
@@ -25,7 +26,8 @@ Shader "RARA/DeskPen/Line"
             AlphaToMask On
 
             CGPROGRAM
-            #pragma target 4.5
+            // 3.5 (SV_VertexID, nointerpolation): also OpenGL ES 3.0 phones; nothing here needs more
+            #pragma target 3.5
             #pragma vertex vert
             #pragma fragment frag
             #pragma multi_compile_instancing
@@ -147,6 +149,11 @@ Shader "RARA/DeskPen/Line"
                 float th = max(t - h * rEff, 0.001);
                 float4 cp = mul(UNITY_MATRIX_VP, float4(eye + d * th, 1));
                 depth = cp.z / cp.w;
+                #if !defined(UNITY_REVERSED_Z)
+                // OpenGL / OpenGL ES (Quest, Android): clip z runs -1..1 but the depth written runs 0..1
+                // (2026-12-03: without this every line would count as nearer than it is)
+                depth = depth * 0.5 + 0.5;
+                #endif
                 float shade = lerp(lerp(1 - _Shade, 1, h), 1, i.glow);
                 return half4(i.col * shade, cover);
             }
