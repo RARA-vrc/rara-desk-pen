@@ -1,4 +1,4 @@
-RARA Desk Pen v1.0.4
+RARA Desk Pen v1.0.5
 
 Pens for notes and doodles in the air of a VRChat world.
 Drop a prefab into the scene and it works. No room, no manager prefab, no setup step.

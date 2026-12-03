@@ -4,7 +4,7 @@
 // the pixel shader casts the eye ray and keeps what lies within the half width of the segment A-B, so every piece is
 // an exact round-ended capsule. Pieces of one line overlap at their ends, which gives round joints with no seams.
 // Opaque with depth (SV_Depth = the capsule's surface; remapped to 0..1 on OpenGL ES), edges smoothed by alpha to
-// coverage (MSAA). A second, depth-only pass puts the lines in the camera depth texture (depth-based fog).
+// coverage (MSAA). Unity fog applies. A second, depth-only pass puts the lines in the camera depth texture (depth-based fog).
 // Far lines thinner than _MinPixels stay that wide on screen and fade instead of breaking up.
 Shader "RARA/DeskPen/Line"
 {
@@ -31,6 +31,7 @@ Shader "RARA/DeskPen/Line"
             #pragma vertex vert
             #pragma fragment frag
             #pragma multi_compile_instancing
+            #pragma multi_compile_fog
             #include "UnityCG.cginc"
 
             float _Shade;
@@ -155,7 +156,14 @@ Shader "RARA/DeskPen/Line"
                 depth = depth * 0.5 + 0.5;
                 #endif
                 float shade = lerp(lerp(1 - _Shade, 1, h), 1, i.glow);
-                return half4(i.col * shade, cover);
+                half4 col = half4(i.col * shade, cover);
+                // Unity's own fog (Lighting settings), from the capsule's surface (v1.0.5, 2026-12-03). Written out instead of
+                // UNITY_APPLY_FOG: on mobile that macro expects a factor made in the vertex shader, here it is per pixel.
+                #if defined(FOG_LINEAR) || defined(FOG_EXP) || defined(FOG_EXP2)
+                UNITY_CALC_FOG_FACTOR(cp.z);
+                col.rgb = lerp(unity_FogColor.rgb, col.rgb, saturate(unityFogFactor));
+                #endif
+                return col;
             }
             ENDCG
         }
