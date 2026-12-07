@@ -101,6 +101,8 @@ namespace RARA.DeskPen
         [Header("Desktop")]
         public KeyCode toggleKey = KeyCode.Q;
         public float deskDistance = 0.42f;
+        [Tooltip("Desktop and touch: size of the card in front of the eyes (1 = the VR card's size).")]
+        public float deskScale = 1.2f; // 2026-12-07 the user: デスクトップのパレットを 1.2 倍くらい
         public float deskMinDistance = 0.1f;
         public float wallGap = 0.04f;
         [Tooltip("Layers that push the card closer (Default | Environment).")]
@@ -464,7 +466,7 @@ namespace RARA.DeskPen
                 dist = Mathf.Max(deskMinDistance * s, hit.distance - wallGap * s);
             }
             Open(false);
-            card.localScale = Vector3.one * (s * dist / (deskDistance * s));
+            card.localScale = Vector3.one * (deskScale * s * dist / (deskDistance * s));
             card.SetPositionAndRotation(eye + f * dist, Quaternion.LookRotation(f, view * Vector3.up));
         }
 

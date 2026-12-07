@@ -1,4 +1,4 @@
-RARA Desk Pen v1.0.5
+RARA Desk Pen v1.0.6
 
 Pens for notes and doodles in the air of a VRChat world.
 Drop a prefab into the scene and it works. No room, no manager prefab, no setup step.
@@ -39,11 +39,16 @@ Drag a prefab from the Prefabs folder onto a desk or table in your scene.
 - DeskPen_Set2   2 pens (white, red)
 - DeskPen_Set4   4 pens (white, red, green, blue)
 - DeskPen_Set8   8 pens (black, red, blue, green, yellow, orange, purple, white)
+- DeskPen_Set2_x2, DeskPen_Set4_x2, DeskPen_Set8_x2   larger versions of each (about 1.4 times)
+
+With the regular prefabs the 4-pen stand is about 20 cm wide and a pen about 20 cm long.
+With the _x2 versions the 4-pen stand is about 28 cm wide and a pen about 29 cm long.
+The line width is the same for both (2 mm by default).
 
 Put the bottom of the stand on the table surface.
 The side you see from the Scene view when you drop it is the front; the buttons are at the right end.
 Any number of sets can be in one scene; each works on its own.
-Turning a set is fine. Keep its scale at 1.
+Turning a set is fine. Keep its scale at 1; for bigger pens use the _x2 versions.
 
 
 == Using the pens
