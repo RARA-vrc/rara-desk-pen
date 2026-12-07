@@ -1,7 +1,7 @@
 {
   "name": "jp.rara.desk-pen",
   "displayName": "RARA Desk Pen",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "unity": "2022.3",
   "description": "VRChat ワールド用の卓上ペンセット（2本、4本、8本）。プレハブを置くだけで、空中にメモやお絵かきができます。Simple desk pen sets for VRChat worlds: drop a prefab, draw in the air.",
   "author": {
