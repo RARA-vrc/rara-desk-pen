@@ -5,6 +5,12 @@ VRChat ワールド用の卓上ペンセットです。プレハブを机の上�
 
 Simple desk pen sets for VRChat worlds. Drop a prefab on a desk and draw in the air. Free, credit required.
 
+## 紹介動画 / Video
+
+[![RARA Desk Pen 紹介動画](Website/promo.jpg)](https://youtu.be/A3TRoJnode8)
+
+https://youtu.be/A3TRoJnode8
+
 ## VCC / ALCOM で入れる
 
 1. VCC（または ALCOM）にリポジトリを追加します。
