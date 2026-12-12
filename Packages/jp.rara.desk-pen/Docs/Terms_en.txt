@@ -1,39 +1,26 @@
-RARA Desk Pen - terms of use
+RARA Desk Pen - licence
 
 (c) 2026 RARA
 
-The scripts, shaders, models, textures, materials and processed sounds of this package are works by RARA.
-The original sound recordings follow the licences listed in Credits.txt.
+This package is released under the MIT License.
+The licence text is LICENSE.txt in this folder.
+It covers everything in the package: scripts, shaders, models, textures, materials and sounds.
 
 
-== You may
+== In short
 
+- Free to use, also commercially.
+- Modify it as you like.
 - Put it in your own VRChat worlds and upload them (public or private).
-- Use it commercially (worlds for paid events, company or client work, and so on).
-- Use it in services and games other than VRChat.
-  Note that the gimmick is built to run on VRChat's Udon (UdonSharp). Elsewhere the assets (models, textures...)
-  can be used, but the gimmick's behaviour has to be rebuilt. No guarantee or support is given for other platforms.
-- Modify it for your use (colours, shapes, layout, settings, scripts...).
-- Share photos and videos taken in your worlds on social media and streams.
+- You may include it in worlds and in assets you sell or give away.
+- No credit is needed in the world or in its description.
+- When you pass the files on, include LICENSE.txt (the copyright notice and the licence text).
+- No warranty. The author is not responsible for any problem caused by using this package.
 
 
-== Credit (required)
+== Sounds
 
-Every world that uses it must credit it, in the world or in the world's description, as:
-  Desk Pen by RARA
+The sound sources are listed in Credits.txt: CC0 recordings or original synthesised sounds.
 
-
-== You may not
-
-- Redistribute, sell or give away this package or any part of it, as is or modified
-  (this includes bundling it with other assets or world data).
-- Present it as your own work.
-- Pass the files on to others. It is free, but everyone who uses it, co-creators included, gets it themselves from Booth or with the VCC / ALCOM.
-
-
-== Other
-
-- The author is not responsible for any problem caused by using this package.
-- These terms may change without notice. A version is covered by the terms in force when it was downloaded.
 
 RARA

@@ -1,7 +1,7 @@
 {
   "name": "jp.rara.desk-pen",
   "displayName": "RARA Desk Pen",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "unity": "2022.3",
   "description": "VRChat ワールド用の卓上ペンセット（2本、4本、8本）。プレハブを置くだけで、空中にメモやお絵かきができます。Simple desk pen sets for VRChat worlds: drop a prefab, draw in the air.",
   "author": {
@@ -16,5 +16,6 @@
   },
   "documentationUrl": "https://github.com/RARA-vrc/rara-desk-pen",
   "changelogUrl": "https://github.com/RARA-vrc/rara-desk-pen/releases",
-  "licensesUrl": "https://github.com/RARA-vrc/rara-desk-pen/blob/main/Packages/jp.rara.desk-pen/Docs/Terms_ja.txt"
+  "license": "MIT",
+  "licensesUrl": "https://github.com/RARA-vrc/rara-desk-pen/blob/main/Packages/jp.rara.desk-pen/Docs/LICENSE.txt"
 }

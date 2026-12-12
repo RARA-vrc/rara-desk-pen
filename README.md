@@ -1,9 +1,9 @@
 # RARA Desk Pen
 
 VRChat ワールド用の卓上ペンセットです。プレハブを机の上に置くだけで、空中にメモやお絵かきができます。
-2本、4本、8本のセットが入っています。無料です（クレジット表記が必要です）。
+2本、4本、8本のセットが入っています。無料です（MIT ライセンス）。
 
-Simple desk pen sets for VRChat worlds. Drop a prefab on a desk and draw in the air. Free, credit required.
+Simple desk pen sets for VRChat worlds. Drop a prefab on a desk and draw in the air. Free, MIT License.
 
 ## 紹介動画 / Video
 
@@ -28,12 +28,12 @@ Booth の unitypackage で入れたプロジェクトに VCC 版を入れると�
 
 https://raralabo.booth.pm/items/9263554
 
-## 使い方と規約
+## 使い方とライセンス
 
 - 説明書: [Docs/README_ja.txt](Packages/jp.rara.desk-pen/Docs/README_ja.txt) / [English](Packages/jp.rara.desk-pen/Docs/README_en.txt)
-- 利用規約: [Docs/Terms_ja.txt](Packages/jp.rara.desk-pen/Docs/Terms_ja.txt) / [English](Packages/jp.rara.desk-pen/Docs/Terms_en.txt)
+- ライセンス: [MIT](Packages/jp.rara.desk-pen/Docs/LICENSE.txt)（日本語のまとめ [Docs/Terms_ja.txt](Packages/jp.rara.desk-pen/Docs/Terms_ja.txt) / [English](Packages/jp.rara.desk-pen/Docs/Terms_en.txt)）
 
-ワールドに入れてアップロードできます（商用利用も可）。使ったワールドには「Desk Pen by RARA」とクレジットを表記してください。
-再配布、再販売、ほかのアセットに含めて配ることは禁止です。ソースが公開されていても、この規約は変わりません。
+MIT ライセンスです。商用利用も改変も自由で、販売するアセットやワールドに組み込んで配布できます。クレジット表記はいりません。
+ファイルを配布するときは、LICENSE.txt（著作権表示とライセンス文）をいっしょに入れてください。
 
-This repository is public so that the VCC / ALCOM can install the package. It is not open source: see the terms.
+MIT License: free to use, modify, and include in worlds and assets you sell. No credit needed; keep LICENSE.txt with the files when you pass them on.

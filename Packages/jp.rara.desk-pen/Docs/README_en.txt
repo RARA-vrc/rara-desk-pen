@@ -1,4 +1,4 @@
-RARA Desk Pen v1.0.7
+RARA Desk Pen v1.0.8
 
 Pens for notes and doodles in the air of a VRChat world.
 Drop a prefab into the scene and it works. No room, no manager prefab, no setup step.
@@ -159,7 +159,7 @@ On the line material DP_Line, Glow at Full sets how bright a fully glowing line 
 - Models, Materials, Textures, Audio   looks and sounds
 - Editor/DeskPenBuilder   rebuilds the prefabs (menu Tools > RARA > Desk Pen > Build Prefabs). (unitypackage version only)
   Rebuilding drops your changes to the prefabs. You do not need it normally.
-- Docs        this file, credits, terms of use
+- Docs        this file, credits, licence (MIT: LICENSE.txt, summary Terms_en.txt)
 
 
 == Troubleshooting

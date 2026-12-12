@@ -1,4 +1,4 @@
-RARA Desk Pen v1.0.7（卓上ペン）
+RARA Desk Pen v1.0.8（卓上ペン）
 
 VRChat のワールドで、空中にメモやお絵かきができるペンです。
 プレハブをシーンに置くだけで使えます。部屋や管理用のプレハブ、セットアップは要りません。
@@ -156,7 +156,7 @@ _x2 の版は、4 本セットのペン立てが幅約 28 cm、ペンの長さ�
 ・Models、Materials、Textures、Audio　見た目と音
 ・Editor/DeskPenBuilder　プレハブを作り直す道具（メニュー Tools > RARA > Desk Pen > Build Prefabs。unitypackage 版だけに入っています）
 　作り直すと、プレハブに加えた変更は消えます。ふだんは使わなくて大丈夫です。
-・Docs　この説明書、クレジット、利用規約
+・Docs　この説明書、クレジット、ライセンス（MIT、LICENSE.txt と日本語のまとめ Terms_ja.txt）
 
 
 ■ 困ったとき
