@@ -26,8 +26,8 @@ namespace RARA.DeskPen
         public AudioSource clearAudio;
 
         [Header("Lines")]
-        [Tooltip("Width of a line (m). 0.002 = 2 mm, thin enough for line drawings.")]
-        public float lineWidth = 0.002f;
+        [Tooltip("Width of a line (m). 0.003 = 3 mm.")]
+        public float lineWidth = 0.003f;
         [Tooltip("How much the lines glow until a player changes it on the palette (0 none, 1 full; full = the line material's Glow at Full).")]
         [Range(0f, 1f)] public float lineGlow = 0.3f;
 

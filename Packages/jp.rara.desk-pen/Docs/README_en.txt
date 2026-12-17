@@ -1,9 +1,9 @@
-RARA Desk Pen v1.0.8
+RARA Desk Pen v1.0.9
 
 Pens for notes and doodles in the air of a VRChat world.
 Drop a prefab into the scene and it works. No room, no manager prefab, no setup step.
 Everyone in the instance sees the lines, late joiners included.
-Lines are 2 mm wide by default (4 mm with the larger _x2 versions), thin enough for fine line drawings.
+Lines are 3 mm wide by default (4 mm with the larger _x2 versions), fine enough for writing and line drawings.
 Each player can change the colour, the width and the glow on a small palette at hand.
 
 
@@ -43,7 +43,7 @@ Drag a prefab from the Prefabs folder onto a desk or table in your scene.
 
 With the regular prefabs the 4-pen stand is about 20 cm wide and a pen about 20 cm long.
 With the _x2 versions the 4-pen stand is about 28 cm wide and a pen about 29 cm long.
-The default line width is 2 mm for the regular prefabs and 4 mm for the _x2 versions.
+The default line width is 3 mm for the regular prefabs and 4 mm for the _x2 versions.
 
 Put the bottom of the stand on the table surface.
 The side you see from the Scene view when you drop it is the front; the buttons are at the right end.
@@ -116,7 +116,7 @@ The buttons and the eraser act only on lines drawn with the pens of their own st
 == Settings
 
 On the prefab's root (DeskPen_SetN), component DeskPenSet:
-- Line Width     width of the lines (m). 0.002 = 2 mm (the _x2 versions: 0.004 = 4 mm).
+- Line Width     width of the lines (m). 0.003 = 3 mm (the _x2 versions: 0.004 = 4 mm).
 - Max Distance   a let-go pen farther than this from its stand flies home (m).
 - Line Glow      default glow of the lines (0 none, 1 full; default 0.3, a little glow) until a player changes it on the palette.
 - Player Settings   off: no palette (fixed colours, width and glow).

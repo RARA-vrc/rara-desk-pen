@@ -286,7 +286,7 @@ MonoBehaviour:
       Data: 18|UnityEngine.TooltipAttribute, UnityEngine.CoreModule
     - Name: tooltip
       Entry: 1
-      Data: Width of a line (m). 0.002 = 2 mm, thin enough for line drawings.
+      Data: Width of a line (m). 0.003 = 3 mm.
     - Name: 
       Entry: 8
       Data: 
